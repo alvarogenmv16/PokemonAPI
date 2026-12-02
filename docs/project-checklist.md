@@ -90,12 +90,12 @@ Tick each chapter once it has been read and its control questions answered witho
 
 - [X] Read chapters 1 to 5.
 - [ ] Complete `docs/02-phase-0-design.md`, without AI.
-- [ ] Explore the PokeAPI resources the API scope needs (`pokemon`, `pokemon-species`, `type`, `move`, `generation`) and estimate how many requests a full load takes.
-- [ ] Make a test request to PokeAPI from Databricks and record the result.
+- [X] Explore the PokeAPI resources the API scope needs (`pokemon`, `pokemon-species`, `type`, `move`, `generation`) and estimate how many requests a full load takes.
+- [X] Make a test request to PokeAPI from Databricks and record the result.
 - [ ] Answer the open design decisions that affect the model (forms, learnsets across games, type chart).
 - [ ] Define the grain of `fact_pokemon_stats` and write down why.
 - [ ] List at least five expected failures and what the system does in each case.
-- [ ] Create `docs/adr/0002-*.md` with the main technology choice.
+- [X] Create `docs/adr/0002-*.md` with the main technology choice.
 
 **Exit criterion:** I can explain the grain of the fact table, which PokeAPI resources I ingest and why, and what happens if the load runs twice.
 
@@ -280,9 +280,28 @@ _Ideas to revisit after closing._
 
 _Blockers, decisions and notes, newest first._
 
+### 2026-12-02 — Spike: importing and testing repository code from Databricks
+
+Throwaway spike to check option D of ADR 0002 before accepting it.
+
+**Facts**
+
+- The Git folder adds the repository root and the notebook's folder to `sys.path` automatically.
+- A package under `src/` only imports after adding `src/` to `sys.path` by hand.
+- `pytest` is not preinstalled on serverless; `%pip install` works but restarts the interpreter, so it must be the first cell.
+- `pytest.main(...)` runs inside the notebook and the test passed.
+- `%autoreload 2` picks up changes to `.py` files without restarting.
+- Serverless runs Python 3.12, and its Python environment is ephemeral.
+
+**Decisions** (recorded in [ADR 0002](adr/0002-development-workflow-and-code-layout.md))
+
+- Package `pokedex/` at the repository root, no `src/` layout.
+- Dependencies in `requirements.txt`, installed with `%pip install -r` in the first cell.
+- Python 3.12 locally, to match serverless.
+
 ### 2026-12-02 — PokeAPI connectivity test from Databricks
 
-Notebook: `notebooks/Exploration.ipynb/` (Databricks Git folder, serverless compute).
+Notebook: `notebooks/Exploration.ipynb` (Databricks Git folder, serverless compute).
 
 **Facts**
 

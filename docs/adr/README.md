@@ -10,6 +10,7 @@ Each significant architecture decision is recorded here, one file per decision, 
 | # | Decision | Status |
 |---|---|---|
 | [0001](0001-record-architecture-decisions.md) | Record architecture decisions | Accepted |
+| [0002](0002-development-workflow-and-code-layout.md) | Development workflow and code layout | Accepted |
 
 ## Backlog: decisions to take
 
@@ -17,11 +18,11 @@ Decisions the project will face, grouped by the stage where they must be taken. 
 
 ### Stage 0: design
 
-**Record architecture decisions.** How decisions are documented.
+**Record architecture decisions.** ✅ Decided in [0001](0001-record-architecture-decisions.md). How decisions are documented.
 - Options: no formal record · Nygard format · MADR format · Y-statements.
 - Chapter: 3 (reversible decisions, documenting trade-offs).
 
-**Development workflow and code layout.** Where code is written and run, and how it is organised.
+**Development workflow and code layout.** ✅ Decided in [0002](0002-development-workflow-and-code-layout.md). Where code is written and run, and how it is organised.
 - Options: notebooks only in Databricks · Python package (`src/`) in the repo, imported by thin notebooks · local IDE with Databricks Connect · local Spark for development, Databricks for real runs.
 - Key question: how do I run tests on transformation logic without Databricks?
 - Chapter: 4 (choosing technologies), software engineering undercurrent.
@@ -52,8 +53,7 @@ Decisions the project will face, grouped by the stage where they must be taken. 
 - Options: sequential · sequential with a fixed delay · bounded concurrency (a few parallel requests).
 - Chapter: 5 and 7.
 
-**Testing strategy.** How ingestion and transformations are tested.
-- Options: pytest locally with recorded fixtures and local Spark · tests run in Databricks · both.
+**Testing strategy.** ⚠️ Partly decided in [0002](0002-development-workflow-and-code-layout.md): data tests run in Databricks with pytest against fixtures; API tests run locally with sample gold data. Still open: what is tested at each layer and how fixtures are recorded.
 - Chapter: DataOps undercurrent.
 
 **Orchestration.** How the pipeline runs end to end.
