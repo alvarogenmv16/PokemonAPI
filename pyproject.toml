@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+# The package lives at the repository root (ADR 0002), so pytest must look there for imports.
+pythonpath = ["."]
+testpaths = ["tests"]

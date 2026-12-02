@@ -1,0 +1,3 @@
+# Python dependencies for code that runs in Databricks (see ADR 0002).
+# Install in the first cell of a notebook: %pip install -r ../requirements.txt
+pytest>=8
