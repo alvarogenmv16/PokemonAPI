@@ -282,7 +282,7 @@ _Blockers, decisions and notes, newest first._
 
 ### 2026-12-02 — PokeAPI connectivity test from Databricks
 
-Notebook: `notebooks/exploration/` (Databricks Git folder, serverless compute).
+Notebook: `notebooks/Exploration.ipynb/` (Databricks Git folder, serverless compute).
 
 **Facts**
 
