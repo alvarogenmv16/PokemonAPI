@@ -27,7 +27,7 @@ Reference book: *Fundamentals of Data Engineering*, Joe Reis & Matt Housley (O'R
 - [ ] Architecture decisions are recorded in `docs/adr/`.
 - [ ] PokeAPI data is used for learning only and is not redistributed.
 
-**Start date:** ____________
+**Start date:** 02/12/2026
 **Planned end date:** ____________
 
 ## 2. API scope
@@ -88,7 +88,7 @@ Tick each chapter once it has been read and its control questions answered witho
 
 **Goal:** understand the problem before writing code.
 
-- [ ] Read chapters 1 to 5.
+- [X] Read chapters 1 to 5.
 - [ ] Complete `docs/02-phase-0-design.md`, without AI.
 - [ ] Explore the PokeAPI resources the API scope needs (`pokemon`, `pokemon-species`, `type`, `move`, `generation`) and estimate how many requests a full load takes.
 - [ ] Make a test request to PokeAPI from Databricks and record the result.
@@ -279,3 +279,23 @@ _Ideas to revisit after closing._
 ## 10. Log
 
 _Blockers, decisions and notes, newest first._
+
+### 2026-12-02 — PokeAPI connectivity test from Databricks
+
+Notebook: `notebooks/exploration/` (Databricks Git folder, serverless compute).
+
+**Facts**
+
+- Databricks serverless can reach PokeAPI: `GET /pokemon/pikachu` → 200 in ~0.5 s, ~350 KB of JSON (mostly `moves`).
+- Volume of a full load: `pokemon` 1351, `pokemon-species` 1025, `type` 21, `move` 938, `generation` 9 → ~3,350 detail requests, ~30 min if sequential.
+- The source allows caching for 24 h (`cache-control: max-age=86400`) and is served from a CDN (`cf-cache-status: HIT`).
+- No rate-limit headers: the limit is unknown, so retries with backoff on 429 are needed anyway.
+- Each response has an `etag` (enables conditional requests, `304 Not Modified`) and `x-pokeapi-hash` / `x-pokeapi-deploy-date` (data version).
+
+**Implications / open points**
+
+- The main risk (no outbound network from Databricks) is ruled out: ingestion can run in Databricks.
+- 1351 Pokémon vs 1025 species → 326 alternate forms. Decide the grain of `fact_pokemon_stats` (species or variant).
+- 21 types vs 18 playable ones → decide whether to filter the special types and in which layer.
+- Stat names use hyphens (`special-attack`) → column naming convention in silver.
+- Store `x-pokeapi-hash` in the run log: useful for incremental loads and lineage.
