@@ -11,6 +11,7 @@ Each significant architecture decision is recorded here, one file per decision, 
 |---|---|---|
 | [0001](0001-record-architecture-decisions.md) | Record architecture decisions | Accepted |
 | [0002](0002-development-workflow-and-code-layout.md) | Development workflow and code layout | Accepted |
+| [0003](0003-unity-catalog-namespace-layout.md) | Unity Catalog namespace layout | Accepted |
 
 ## Backlog: decisions to take
 
@@ -27,7 +28,7 @@ Decisions the project will face, grouped by the stage where they must be taken. 
 - Key question: how do I run tests on transformation logic without Databricks?
 - Chapter: 4 (choosing technologies), software engineering undercurrent.
 
-**Namespace layout in Unity Catalog.** How bronze, silver and gold are organised.
+**Namespace layout in Unity Catalog.** ✅ Decided in [0003](0003-unity-catalog-namespace-layout.md). How bronze, silver and gold are organised.
 - Options: one schema per layer (`pokedex.bronze`, `pokedex.silver`, `pokedex.gold`) · one schema with table prefixes · one catalog per layer.
 - Chapter: 3, data management undercurrent.
 
