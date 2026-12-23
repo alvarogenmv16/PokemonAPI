@@ -89,12 +89,12 @@ Tick each chapter once it has been read and its control questions answered witho
 **Goal:** understand the problem before writing code.
 
 - [X] Read chapters 1 to 5.
-- [ ] Complete the stage 0 sections of `docs/design.md`, without AI.
+- [X] Complete the stage 0 sections of `docs/design.md`, without AI.
 - [X] Explore the PokeAPI resources the API scope needs (`pokemon`, `pokemon-species`, `type`, `move`, `generation`) and estimate how many requests a full load takes.
 - [X] Make a test request to PokeAPI from Databricks and record the result.
-- [ ] Answer the open design decisions that affect the model (forms, learnsets across games, type chart).
-- [ ] Define the grain of `fact_pokemon_stats` and write down why.
-- [ ] List at least five expected failures and what the system does in each case.
+- [X] Answer the open design decisions that affect the model (forms, learnsets across games, type chart).
+- [X] Define the grain of `fact_pokemon_stats` and write down why.
+- [X] List at least five expected failures and what the system does in each case.
 - [X] Create `docs/adr/0002-*.md` with the main technology choice.
 
 **Exit criterion:** I can explain the grain of the fact table, which PokeAPI resources I ingest and why, and what happens if the load runs twice.
@@ -103,7 +103,7 @@ Tick each chapter once it has been read and its control questions answered witho
 
 **Goal:** fetch data without repeating requests or overloading the source.
 
-- [ ] Read chapter 7.
+- [X] Read chapter 7.
 - [ ] Implement a local cache keyed by URL.
 - [ ] Implement retries with increasing backoff for 429 and 5xx, following the request policy (ADR 0005).
 - [ ] Implement incremental load by identifier.
