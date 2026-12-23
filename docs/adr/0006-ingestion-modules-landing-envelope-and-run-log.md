@@ -1,6 +1,6 @@
 # 0006. Ingestion modules, landing file envelope and run log
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-23
 - **Stage:** 1
 - **Book chapter:** 7 (Ingestion), 2 (undercurrents: data management, DataOps, software engineering)

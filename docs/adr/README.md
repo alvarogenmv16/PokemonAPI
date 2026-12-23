@@ -14,7 +14,7 @@ Each significant architecture decision is recorded here, one file per decision, 
 | [0003](0003-unity-catalog-namespace-layout.md) | Unity Catalog namespace layout | Accepted |
 | [0004](0004-landing-zone-and-bronze-format.md) | Landing zone and bronze format | Accepted |
 | [0005](0005-request-policy.md) | Request policy | Accepted |
-| [0006](0006-ingestion-modules-landing-envelope-and-run-log.md) | Ingestion modules, landing file envelope and run log | Proposed |
+| [0006](0006-ingestion-modules-landing-envelope-and-run-log.md) | Ingestion modules, landing file envelope and run log | Accepted |
 
 ## Backlog: decisions to take
 
