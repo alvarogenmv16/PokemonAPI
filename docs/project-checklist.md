@@ -105,10 +105,11 @@ Tick each chapter once it has been read and its control questions answered witho
 
 - [ ] Read chapter 7.
 - [ ] Implement a local cache keyed by URL.
-- [ ] Implement retries with increasing backoff for 429 and 5xx.
+- [ ] Implement retries with increasing backoff for 429 and 5xx, following the request policy (ADR 0005).
 - [ ] Implement incremental load by identifier.
 - [ ] Ingest the resources defined in stage 0: Pokémon, species, types, moves and generations.
-- [ ] Store the raw responses in bronze, in Delta.
+- [ ] Save each raw response as a file in the landing zone volume (ADR 0004).
+- [ ] Load the landing files into the bronze Delta tables, parsed into columns, with `MERGE` by id.
 - [ ] Log per run: total requests, requests avoided by cache, errors and duration.
 - [ ] Record responses in `data/fixtures/` and write tests that don't need the network.
 - [ ] Check that a second run doesn't repeat requests.
@@ -236,7 +237,7 @@ Tick each chapter once it has been read and its control questions answered witho
 
 ### P1: analytical Pokédex
 
-- [ ] Bronze in Delta with the raw responses.
+- [ ] Raw responses in the landing zone, and bronze Delta tables parsed from them.
 - [ ] Silver normalised, without duplicates and with correct types.
 - [ ] Gold with `fact_pokemon_stats`, dimensions, type matrix and learnsets.
 - [ ] Uniqueness, null and relationship tests.
