@@ -89,7 +89,7 @@ Tick each chapter once it has been read and its control questions answered witho
 **Goal:** understand the problem before writing code.
 
 - [X] Read chapters 1 to 5.
-- [ ] Complete `docs/02-phase-0-design.md`, without AI.
+- [ ] Complete the stage 0 sections of `docs/design.md`, without AI.
 - [X] Explore the PokeAPI resources the API scope needs (`pokemon`, `pokemon-species`, `type`, `move`, `generation`) and estimate how many requests a full load takes.
 - [X] Make a test request to PokeAPI from Databricks and record the result.
 - [ ] Answer the open design decisions that affect the model (forms, learnsets across games, type chart).
@@ -213,7 +213,7 @@ Tick each chapter once it has been read and its control questions answered witho
 
 | Week | Stage | Deliverable | Done |
 |---|---|---|---|
-| 1 | Design | `02-phase-0-design.md` complete and one PokeAPI response in bronze | [ ] |
+| 1 | Design | `design.md` (stage 0 sections) complete and one PokeAPI response in bronze | [ ] |
 | 2 | Ingestion (P4) | All resources in bronze, second run without repeated requests, run log | [ ] |
 | 3 | Silver (P1) | Silver tables, learnsets and type relations included, with green tests | [ ] |
 | 4 | Gold (P1) | Gold tables mapped to A1–A6, `fact_pokemon_stats` with documented grain | [ ] |
@@ -279,6 +279,23 @@ _Ideas to revisit after closing._
 ## 10. Log
 
 _Blockers, decisions and notes, newest first._
+
+### 2026-12-23 — Unity Catalog layout and stage 0 model decisions
+
+**Decisions**
+
+- [ADR 0003](adr/0003-unity-catalog-namespace-layout.md) accepted: catalog `pokedex` with one schema per layer (`bronze`, `silver`, `gold`). `CREATE CATALOG` works in Free Edition; the catalog is created. The schemas will be created from code with `CREATE SCHEMA IF NOT EXISTS`.
+- [design.md](design.md) stage 0 sections completed (with AI help, see the note in the document):
+  - Scope: default forms plus regional forms.
+  - Learnsets: the latest game each Pokémon appears in.
+  - Type chart: the latest one.
+  - The 3 extra types (`stellar`, `unknown`, `shadow`) are removed in silver.
+  - Grain: one row per Pokémon in scope.
+  - Idempotency: guaranteed in ingestion (cache + `MERGE` by key).
+
+**Pending**
+
+- Answer the stage 0 control questions without AI before closing the stage.
 
 ### 2026-12-02 — Spike: importing and testing repository code from Databricks
 
