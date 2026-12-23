@@ -19,7 +19,12 @@ def is_retryable(status_code: int | None, policy: RequestPolicy) -> bool:
     Returns True for transient errors (the policy's retryable codes, and None),
     False for everything else.
     """
-    raise NotImplementedError  # TODO: your code
+    if status_code is None:
+        return True
+    if status_code in policy.retryable_status_codes:
+        return True
+    return False
+    # return status_code is None or status_code in policy.retryable_status_codes
 
 
 def parse_retry_after(header: str | None) -> float | None:
@@ -28,7 +33,15 @@ def parse_retry_after(header: str | None) -> float | None:
     Returns None when the header is missing or can't be read as seconds
     (text, a negative number, an HTTP date). It never raises.
     """
-    raise NotImplementedError  # TODO: your code
+    if header is None:
+        return None
+    try:
+        seconds = float(header)
+    except ValueError:
+        return None
+    if seconds < 0:
+        return None
+    return seconds
 
 
 def backoff_delay(

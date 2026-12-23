@@ -56,16 +56,55 @@ def test_backoff_doubles_with_each_attempt(failed_attempt, expected_seconds):
     assert delay == expected_seconds
 
 
-# --- Your turn ---------------------------------------------------------------
+# --- is_retryable ------------------------------------------------------------
+
+
+def test_no_response_is_retried():
+    result = is_retryable(None, POLICY)
+    assert result is True
+
+
+@pytest.mark.parametrize("status_code", [400, 403])
+def test_permanent_errors_are_not_retried(status_code):
+    assert is_retryable(status_code, POLICY) is False
+
+
+def test_200_is_not_retried():
+    assert is_retryable(200, POLICY) is False
+
+
+# --- parse_retry_after -------------------------------------------------------
+
+
+def test_retry_after_in_seconds_is_read_as_a_number():
+    assert parse_retry_after("10") == 10.0
+
+
+def test_zero_is_a_valid_retry_after():
+    # Boundary test: negatives are rejected, so 0 sits right on the edge of the rule.
+    assert parse_retry_after("0") == 0.0
+
+
+def test_missing_retry_after_gives_none():
+    assert parse_retry_after(None) is None
+
+
+@pytest.mark.parametrize(
+    "header",
+    [
+        "abc",  # text
+        "-5",  # a number, but negative
+        "Wed, 21 Oct 2026 07:28:00 GMT",  # an HTTP date, valid in HTTP but not read here
+    ],
+)
+def test_unreadable_retry_after_gives_none(header):
+    assert parse_retry_after(header) is None
+
+
+# --- Your turn: backoff_delay ------------------------------------------------
 # Write the tests below one by one. Run them after each one: a new test should
 # fail first (red), then pass once the code is written (green).
 #
-# is_retryable
-# [ ] None (timeout / connection error) is retried
-# [ ] 400 and 403 are not retried (parametrize)
-# [ ] 200 is not retried (it is not a failure)
-#
-# backoff_delay
 # [ ] add attempts 3 and 4 (4 s and 8 s) to example 3
 # [ ] with rand returning 0.999, attempt 3 waits more than 4 s but no more than
 #     4 s + your maximum jitter
@@ -74,9 +113,3 @@ def test_backoff_doubles_with_each_attempt(failed_attempt, expected_seconds):
 # [ ] retry_after=500 gives the cap (60 s)
 # [ ] a policy with backoff_base_s=2.0 gives 2 s on attempt 1
 #     (hint: RequestPolicy(backoff_base_s=2.0))
-#
-# parse_retry_after
-# [ ] "10" gives 10.0
-# [ ] None gives None
-# [ ] "abc", "-5" and an HTTP date ("Wed, 21 Oct 2026 07:28:00 GMT") give None
-#     (parametrize)
