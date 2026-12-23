@@ -12,6 +12,8 @@ Each significant architecture decision is recorded here, one file per decision, 
 | [0001](0001-record-architecture-decisions.md) | Record architecture decisions | Accepted |
 | [0002](0002-development-workflow-and-code-layout.md) | Development workflow and code layout | Accepted |
 | [0003](0003-unity-catalog-namespace-layout.md) | Unity Catalog namespace layout | Accepted |
+| [0004](0004-landing-zone-and-bronze-format.md) | Landing zone and bronze format | Accepted |
+| [0005](0005-request-policy.md) | Request policy | Proposed |
 
 ## Backlog: decisions to take
 
@@ -34,12 +36,12 @@ Decisions the project will face, grouped by the stage where they must be taken. 
 
 ### Stage 1: ingestion
 
-**Cache storage.** Where cached responses live.
+**Cache storage.** ✅ Decided in [0004](0004-landing-zone-and-bronze-format.md). Where cached responses live.
 - Options: Unity Catalog Volume (files) · Delta table keyed by URL · the compute's local disk.
 - Key question: serverless compute is ephemeral. What survives between runs?
 - Chapter: 7.
 
-**Bronze format.** What exactly is stored in bronze.
+**Bronze format.** ✅ Decided in [0004](0004-landing-zone-and-bronze-format.md). What exactly is stored in bronze.
 - Options: raw JSON as a string column in Delta, plus metadata (URL, fetch time, data version) · JSON files in a Volume read with Auto Loader · JSON parsed into a Spark struct at ingestion.
 - Key question: if silver logic has a bug, can I rebuild from bronze without calling PokeAPI again?
 - Chapter: 6 and 7.
@@ -50,7 +52,7 @@ Decisions the project will face, grouped by the stage where they must be taken. 
 - Key question: what is my delivery guarantee (at-most-once, at-least-once, effectively-once) and why?
 - Chapter: 7.
 
-**Request pacing.** How fast PokeAPI is called.
+**Request pacing.** 📝 Proposed in [0005](0005-request-policy.md). How fast PokeAPI is called, and how errors are retried.
 - Options: sequential · sequential with a fixed delay · bounded concurrency (a few parallel requests).
 - Chapter: 5 and 7.
 
