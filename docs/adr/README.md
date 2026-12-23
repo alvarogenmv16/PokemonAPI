@@ -13,7 +13,8 @@ Each significant architecture decision is recorded here, one file per decision, 
 | [0002](0002-development-workflow-and-code-layout.md) | Development workflow and code layout | Accepted |
 | [0003](0003-unity-catalog-namespace-layout.md) | Unity Catalog namespace layout | Accepted |
 | [0004](0004-landing-zone-and-bronze-format.md) | Landing zone and bronze format | Accepted |
-| [0005](0005-request-policy.md) | Request policy | Proposed |
+| [0005](0005-request-policy.md) | Request policy | Accepted |
+| [0006](0006-ingestion-modules-landing-envelope-and-run-log.md) | Ingestion modules, landing file envelope and run log | Proposed |
 
 ## Backlog: decisions to take
 
@@ -52,7 +53,7 @@ Decisions the project will face, grouped by the stage where they must be taken. 
 - Key question: what is my delivery guarantee (at-most-once, at-least-once, effectively-once) and why?
 - Chapter: 7.
 
-**Request pacing.** 📝 Proposed in [0005](0005-request-policy.md). How fast PokeAPI is called, and how errors are retried.
+**Request pacing.** ✅ Decided in [0005](0005-request-policy.md). How fast PokeAPI is called, and how errors are retried.
 - Options: sequential · sequential with a fixed delay · bounded concurrency (a few parallel requests).
 - Chapter: 5 and 7.
 
