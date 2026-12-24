@@ -39,23 +39,6 @@ def test_transient_errors_are_retried(status_code):
     assert is_retryable(status_code, POLICY) is True
 
 
-# --- Example 3: making randomness predictable -------------------------------
-# `rand=lambda: 0.0` is a tiny function that always returns 0, so the jitter adds
-# nothing and the wait is exactly the exponential value.
-
-
-@pytest.mark.parametrize(
-    "failed_attempt, expected_seconds",
-    [
-        (1, 1.0),
-        (2, 2.0),
-    ],
-)
-def test_backoff_doubles_with_each_attempt(failed_attempt, expected_seconds):
-    delay = backoff_delay(failed_attempt, POLICY, rand=lambda: 0.0)
-    assert delay == expected_seconds
-
-
 # --- is_retryable ------------------------------------------------------------
 
 
@@ -101,15 +84,52 @@ def test_unreadable_retry_after_gives_none(header):
     assert parse_retry_after(header) is None
 
 
-# --- Your turn: backoff_delay ------------------------------------------------
-# Write the tests below one by one. Run them after each one: a new test should
-# fail first (red), then pass once the code is written (green).
-#
-# [ ] add attempts 3 and 4 (4 s and 8 s) to example 3
-# [ ] with rand returning 0.999, attempt 3 waits more than 4 s but no more than
-#     4 s + your maximum jitter
-# [ ] attempt 20 waits exactly the cap (60 s), even with the maximum jitter
-# [ ] retry_after=10 gives 10 s
-# [ ] retry_after=500 gives the cap (60 s)
-# [ ] a policy with backoff_base_s=2.0 gives 2 s on attempt 1
-#     (hint: RequestPolicy(backoff_base_s=2.0))
+# --- backoff_delay ----------------------------------------------------------
+# `rand=lambda: 0.0` is a tiny function that always returns 0, so the jitter adds
+# nothing and the wait is exactly the exponential value. `lambda: 0.999` gives
+# almost the maximum jitter.
+
+
+@pytest.mark.parametrize(
+    "failed_attempt, expected_seconds",
+    [
+        (1, 1.0),
+        (2, 2.0),
+        (3, 4.0),
+        (4, 8.0),
+    ],
+)
+def test_backoff_doubles_with_each_attempt(failed_attempt, expected_seconds):
+    delay = backoff_delay(failed_attempt, POLICY, rand=lambda: 0.0)
+    assert delay == expected_seconds
+
+
+def test_jitter_adds_at_most_half_of_the_wait():
+    delay = backoff_delay(3, POLICY, rand=lambda: 0.999)
+    assert 4.0 < delay < 4.0 * (1 + POLICY.jitter_ratio)
+
+
+def test_backoff_never_exceeds_the_cap():
+    delay = backoff_delay(20, POLICY, rand=lambda: 0.999)
+    assert delay == POLICY.backoff_cap_s
+
+
+def test_retry_after_is_used_when_given():
+    delay = backoff_delay(1, POLICY, retry_after=10.0)
+    assert delay == 10.0
+
+
+def test_retry_after_above_the_cap_is_capped():
+    delay = backoff_delay(1, POLICY, retry_after=500.0)
+    assert delay == POLICY.backoff_cap_s
+
+
+def test_retry_after_gets_no_jitter():
+    delay = backoff_delay(1, POLICY, retry_after=10.0, rand=lambda: 0.999)
+    assert delay == 10.0
+
+
+def test_backoff_uses_the_policy_base():
+    policy = RequestPolicy(backoff_base_s=2.0)
+    delay = backoff_delay(1, policy, rand=lambda: 0.0)
+    assert delay == 2.0

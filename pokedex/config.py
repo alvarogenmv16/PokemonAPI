@@ -101,6 +101,7 @@ class RequestPolicy:
     max_attempts: int = 5  # first request + 4 retries
     backoff_base_s: float = 1.0  # waits 1, 2, 4, 8 s (+ jitter)
     backoff_cap_s: float = 60.0  # no single wait is longer, Retry-After included
+    jitter_ratio: float = 0.5  # up to +50 % random extra on the computed wait
     retryable_status_codes: frozenset[int] = frozenset({429, 500, 502, 503, 504})
 
     # Circuit breaker: consecutive URLs failing with transient errors

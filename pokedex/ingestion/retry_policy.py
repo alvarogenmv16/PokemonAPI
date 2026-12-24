@@ -61,4 +61,13 @@ def backoff_delay(
 
     The result is never above policy.backoff_cap_s.
     """
-    raise NotImplementedError  # TODO: your code
+    # Path A: the server said how long to wait. Use it as is (no jitter), capped.
+    if retry_after is not None:
+        return min(retry_after, policy.backoff_cap_s)
+
+    # Path B: compute the wait. 1, 2, 4, 8 s with base 1 s...
+    exponential = policy.backoff_base_s * 2 ** (failed_attempt - 1)
+    # ...plus a random extra of up to jitter_ratio (50 %) of it...
+    jitter = exponential * policy.jitter_ratio * rand()
+    # ...and the cap last, so the jitter can't push the wait above it.
+    return min(exponential + jitter, policy.backoff_cap_s)
